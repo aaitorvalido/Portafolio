@@ -42,7 +42,7 @@ export const CustomFooter = () => {
           </li>
           <li>
             <a
-              href="https://www.tiktok.com/@aitor2053"
+              href="https://www.tiktok.com/@aitorcode"
               target="_blank"
               rel="noopener noreferrer"
             >
