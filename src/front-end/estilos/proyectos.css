@@ -1,0 +1,205 @@
+.seccion-proyectos {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.seccion-proyectos h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  position: relative;
+}
+
+/* Punto final en tu color acento (como el "AV." del logo) */
+.seccion-proyectos h1::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* Línea sutil debajo del título */
+.seccion-proyectos h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.65rem;
+  width: 60px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+/* --- Cuadrícula de proyectos (2 columnas) --- */
+.proyectos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+/* --- Tarjeta de proyecto --- */
+.proyecto-caja {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.proyecto-caja:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+
+/* 1. Contenedor de imagen / vídeo arriba del todo */
+.proyecto-media {
+  order: 1;
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.75rem;
+  background-color: #000000;
+}
+
+.proyecto-media img,
+.proyecto-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Flecha para cambiar entre foto y vídeo */
+.btn-media {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  z-index: 2;
+}
+
+.btn-media.btn-der {
+  right: 12px;
+}
+
+.btn-media.btn-izq {
+  left: 12px;
+}
+
+.btn-media:hover {
+  background-color: var(--accent);
+  color: #000000;
+  border-color: var(--accent);
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* 2. Título del proyecto */
+.proyecto-caja h4 {
+  order: 2;
+  padding: 0 2rem;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.85rem;
+}
+
+/* 3. Descripción */
+.proyecto-caja > p:not(.proyecto-tec) {
+  order: 3;
+  padding: 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* 4. Tecnologías */
+.proyecto-tec {
+  order: 4;
+  margin: 0 2rem 1.5rem 2rem;
+  width: fit-content;
+  padding: 0.35rem 0.85rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* 5. Enlace "Ver proyecto →" (siempre alineado abajo) */
+.proyecto-caja a {
+  order: 5;
+  margin: auto 2rem 0 2rem;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.proyecto-caja a p {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.proyecto-caja a p::after {
+  content: '→';
+}
+
+.proyecto-caja a:hover p {
+  gap: 0.75rem;
+  color: var(--accent-hover);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .seccion-proyectos {
+    padding: 4rem 1.5rem;
+  }
+
+  .proyectos {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .proyecto-caja h4,
+  .proyecto-caja > p:not(.proyecto-tec) {
+    padding: 0 1.25rem;
+  }
+
+  .proyecto-tec,
+  .proyecto-caja a {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}

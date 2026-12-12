@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg-main: #0a0a0a;
+  --bg-card: #121212;
+  --bg-card-hover: #181818;
+ --accent: #e5b84b;
+  --accent-hover: #f3cc68;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(229, 184, 75, 0.45);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Contenedor estándar para centrar las secciones */
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Fondo de cuadrícula sutil (para el Hero) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* --- Modo Claro --- */
+body.light {
+  --bg-main: #f5f5f3;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ecece8;
+ --accent: #b08018;
+  --accent-hover: #8f6610;
+  --text-primary: #111111;
+  --text-secondary: #4a4a4a;
+  --text-muted: #737373;
+  --border-subtle: rgba(0, 0, 0, 0.12);
+  --border-accent: rgba(176, 128, 24, 0.45);
+}
+
+body.light .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Marca de agua "AV" del footer en modo claro */
+body.light .footer-watermark {
+  color: rgba(0, 0, 0, 0.06);
+}
+
+/* --- Control de color para iconos SVG en <img> --- */
+
+/* Úsalo en SVGs que originalmente son NEGROS (ej: GitHub, Vercel, LinkedIn) */
+.svg-negro {
+  filter: invert(1);
+  transition: filter 0.2s ease;
+}
+
+body.light .svg-negro {
+  filter: invert(0);
+}
+
+/* Úsalo en SVGs que originalmente son BLANCOS */
+.svg-blanco {
+  filter: invert(0);
+  transition: filter 0.2s ease;
+}
+
+body.light .svg-blanco {
+  filter: invert(1);
+}

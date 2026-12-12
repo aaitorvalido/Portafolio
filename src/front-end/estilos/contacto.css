@@ -1,0 +1,228 @@
+.contacto {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* --- Panel Izquierdo --- */
+.contacto .panel-izquierdo h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+
+.contacto .panel-izquierdo p {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 440px;
+  margin-bottom: 2.2rem;
+}
+
+/* Cápsula del correo + botón Copiar */
+.contacto .panel-izquierdo nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: fit-content;
+  padding: 0.55rem 0.65rem 0.55rem 1.4rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+
+.contacto .panel-izquierdo nav button {
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.4rem 1.1rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contacto .panel-izquierdo nav button:hover {
+  background-color: var(--accent);
+  color: #000000;
+}
+
+/* GIF saludando */
+.contacto-gif {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+  margin: 0;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.25s ease;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 60%, transparent 100%);
+}
+
+.contacto-gif:hover {
+  transform: translateY(-2px);
+}
+
+/* Cambio de GIF según el tema */
+.contacto .gif-claro {
+  display: none;
+}
+
+body.light .contacto .gif-claro {
+  display: block;
+}
+
+body.light .contacto .gif-oscuro {
+  display: none;
+}
+
+/* --- Panel Derecho (Tarjeta del formulario) --- */
+.contacto .panel-derecho {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 2.5rem;
+}
+
+.contacto .panel-derecho form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.contacto .panel-derecho label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contacto .panel-derecho input,
+.contacto .panel-derecho textarea {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.65rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.contacto .panel-derecho textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contacto .panel-derecho input::placeholder,
+.contacto .panel-derecho textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.contacto .panel-derecho input:focus,
+.contacto .panel-derecho textarea:focus {
+  border-bottom-color: var(--accent);
+}
+
+/* Botón Enviar mensaje */
+.contacto .panel-derecho button[type="submit"] {
+  width: 100%;
+  margin-top: 0.5rem;
+  background-color: var(--accent);
+  color: #000000;
+  border: none;
+  padding: 0.95rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.contacto .panel-derecho button[type="submit"]:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.contacto .panel-derecho button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Contraste de botones en modo claro */
+body.light .contacto .panel-izquierdo nav button:hover,
+body.light .contacto .panel-derecho button[type="submit"] {
+  color: #ffffff;
+}
+
+/* Mensajes de estado del envío */
+.mensaje-estado {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.mensaje-exito {
+  color: var(--accent);
+}
+
+.mensaje-error {
+  color: #ff5555;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .contacto {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 4rem 1.5rem;
+  }
+
+  .contacto .panel-izquierdo nav {
+    width: 100%;
+    font-size: 0.78rem;
+  }
+
+  .contacto-gif {
+    margin: 0 auto;
+  }
+
+  .contacto .panel-derecho {
+    padding: 1.75rem;
+  }
+}

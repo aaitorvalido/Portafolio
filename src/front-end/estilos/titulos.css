@@ -1,0 +1,142 @@
+.formacion {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* --- Título de la sección --- */
+.formacion h1 {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 2rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  position: relative;
+}
+
+/* Punto final en tu color acento */
+.formacion h1::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* Línea sutil debajo del título */
+.formacion h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.65rem;
+  width: 60px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+/* --- Enlaces envolventes --- */
+.formacion > a {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+/* --- Tarjetas (tanto la 1ª sin <a> como las demás dentro de <a>) --- */
+.formacion > div,
+.formacion > a > div {
+  height: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  column-gap: 1rem;
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.formacion > div:hover,
+.formacion > a:hover > div {
+  border-color: var(--border-accent);
+  background-color: var(--bg-card-hover);
+  transform: translateY(-3px);
+}
+
+/* --- Fecha / Estado (Arriba izquierda) --- */
+.formacion > div > p:first-of-type,
+.formacion > a > div > p:first-of-type {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  align-self: start;
+  padding-top: 0.25rem;
+}
+
+/* --- Logo / Insignia (Arriba derecha) --- */
+.formacion > a > div > img {
+  grid-column: 2;
+  grid-row: 1;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+/* --- Título de la titulación --- */
+.formacion > div > h2,
+.formacion > a > div > h2 {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Descripción --- */
+.formacion > div > p:last-of-type,
+.formacion > a > div > p:last-of-type {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 950px) {
+  .formacion {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .formacion {
+    grid-template-columns: 1fr;
+    padding: 4rem 1.5rem;
+  }
+
+  .formacion h1 {
+    margin-bottom: 1.5rem;
+  }
+}

@@ -1,0 +1,139 @@
+.custom-footer {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-main);
+  margin-top: 4rem;
+}
+
+/* Marca de agua "AV" asomando por encima de la línea */
+.footer-watermark {
+  position: absolute;
+  bottom: 100%;
+  right: 10%;
+  font-family: var(--font-sans);
+  font-size: clamp(6rem, 12vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+body.light .footer-watermark {
+  color: rgba(0, 0, 0, 0.05);
+}
+
+/* --- Bloque de Redes (Centrado) --- */
+.footer-redes {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-redes h4 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.footer-redes h4::after {
+  content: '.';
+  color: var(--accent);
+}
+
+.footer-redes p {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 540px;
+}
+
+/* Lista de iconos sociales */
+.footer-social-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.footer-social-list li a {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-social-list li a:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+}
+
+.footer-social-list li img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+/* --- Barra inferior (Copy + Tech centrados) --- */
+.footer-contenido {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.footer-contenido p {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-tech {
+  color: var(--text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .footer-watermark {
+    right: 1.5rem;
+  }
+
+  .footer-redes {
+    padding: 2.75rem 1.5rem 2rem;
+  }
+
+  .footer-contenido {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,213 @@
+.cabecera {
+  width: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* --- Barra de navegación --- */
+.navegacion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.25rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+body.light .navegacion {
+  background-color: rgba(245, 245, 243, 0.85);
+}
+
+/* Logo "AV." a la izquierda */
+.navegacion p:first-child {
+  margin-right: auto;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.05em;
+  cursor: pointer;
+}
+
+/* Enlaces de navegación */
+.navegacion p:not(:first-child) {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navegacion p:not(:first-child):hover {
+  color: var(--text-primary);
+}
+
+/* Botón cambio de tema */
+.navegacion .theme-toggle {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.navegacion .theme-toggle:hover {
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+/* Botón "Contactar" de la barra */
+.navegacion button:last-child {
+  background-color: var(--accent);
+  color: #000000;
+  border: none;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.navegacion button:last-child:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+body.light .navegacion button:last-child {
+  color: #ffffff;
+}
+
+/* --- Sub-cabecera (Hero) --- */
+.sub-cabecera {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 4.75rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+/* Imagen de lado a lado y completa de arriba a abajo */
+.portada-wrapper {
+  position: relative;
+  width: 100vw;
+  height: auto;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2.5rem;
+  background-color: #000000;
+}
+
+.portada-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: blur(calc(var(--scroll-fade, 0) * 6px));
+  transform: scale(calc(1 + var(--scroll-fade, 0) * 0.04));
+  will-change: filter, transform;
+}
+
+/* Capa negra que oscurece la foto al hacer scroll */
+.portada-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  opacity: var(--scroll-fade, 0);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.sub-cabecera p:first-of-type {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.sub-cabecera h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.sub-cabecera p:last-of-type {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin: 0.5rem 0 1rem;
+}
+
+.hero-botones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sub-cabecera button {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.8rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sub-cabecera button:first-of-type {
+  background-color: var(--accent);
+  color: #000000;
+  border-color: var(--accent);
+}
+
+body.light .sub-cabecera button:first-of-type {
+  color: #ffffff;
+}
+
+.sub-cabecera button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 850px) {
+  .navegacion {
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+  }
+
+  .navegacion p:not(:first-child) {
+    display: none;
+  }
+
+  .sub-cabecera {
+    padding: 4.25rem 1.25rem 3rem;
+  }
+}

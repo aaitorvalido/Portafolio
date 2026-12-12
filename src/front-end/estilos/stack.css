@@ -1,0 +1,141 @@
+.tecnologias {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* --- Título de la sección --- */
+.tecnologias h4 {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  position: relative;
+}
+
+/* Punto final en tu color acento */
+.tecnologias h4::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* Línea sutil debajo del título */
+.tecnologias h4::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.65rem;
+  width: 60px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+/* --- Columnas (formando una tarjeta única de 3 bloques) --- */
+.stack-columna {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Borde izquierdo y esquinas redondeadas para la 1ª columna */
+.stack-columna:nth-of-type(1) {
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-radius: 18px 0 0 18px;
+}
+
+/* Divisor derecho para la 2ª columna */
+.stack-columna:nth-of-type(2) {
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* Borde derecho y esquinas redondeadas para la 3ª columna */
+.stack-columna:nth-of-type(3) {
+  border-right: 1px solid var(--border-subtle);
+  border-radius: 0 18px 18px 0;
+}
+
+/* --- Cabecera de cada columna (FRONT-END, BACK-END, DEVOPS) --- */
+.stack-columna h6 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Cada tecnología --- */
+.stack-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.25rem 0;
+  transition: transform 0.2s ease;
+}
+
+.stack-item:hover {
+  transform: translateX(4px);
+}
+
+.stack-item img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.stack-item p {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.stack-item:hover p {
+  color: var(--text-primary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 850px) {
+  .tecnologias {
+    grid-template-columns: 1fr;
+    padding: 4rem 1.5rem;
+  }
+
+  .tecnologias h4 {
+    margin-bottom: 2.25rem;
+  }
+
+  .stack-columna {
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-top: none;
+    padding: 2rem;
+  }
+
+  .stack-columna:nth-of-type(1) {
+    border-top: 1px solid var(--border-subtle);
+    border-radius: 18px 18px 0 0;
+  }
+
+  .stack-columna:nth-of-type(3) {
+    border-radius: 0 0 18px 18px;
+  }
+}

@@ -1,0 +1,99 @@
+.mi-historia {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* --- Panel Izquierdo (Texto) --- */
+.mi-historia .panel-izquierdo h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-bottom: 3rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  position: relative;
+}
+
+/* Punto final en tu color acento */
+.mi-historia .panel-izquierdo h1::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* Línea sutil debajo del título */
+.mi-historia .panel-izquierdo h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.65rem;
+  width: 60px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}
+
+/* Primer párrafo destacado */
+.mi-historia .panel-izquierdo p:first-of-type {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+
+/* Resto de párrafos en gris */
+.mi-historia .panel-izquierdo p:not(:first-of-type) {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.mi-historia .panel-izquierdo p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* --- Panel Derecho (Vídeo) --- */
+.mi-historia .panel-derecho {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mi-historia .panel-derecho video {
+  width: 100%;
+  border-radius: 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease;
+}
+
+.mi-historia .panel-derecho video:hover {
+  border-color: var(--border-accent);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .mi-historia {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 4rem 1.5rem;
+  }
+
+  .mi-historia .panel-izquierdo h1 {
+    margin-bottom: 2.25rem;
+  }
+}
